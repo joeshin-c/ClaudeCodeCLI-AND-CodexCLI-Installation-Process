@@ -1,6 +1,6 @@
 # Claude Code CLI & Codex CLI Installation Guide
 
-> [中文版](ClaudeCodeCLI与CodexCLI安装流程.md) | **English**
+> [中文版](README.md) | **English**
 
 > **Note**: This guide describes how to install **Claude Code CLI** and **Codex CLI** **outside the C: drive** (using drive `E:` as an example). Adjust the paths to your own setup as needed.
 >
