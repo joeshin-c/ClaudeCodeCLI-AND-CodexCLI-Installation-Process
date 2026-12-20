@@ -1,7 +1,5 @@
-[ClaudeCodeCLI与CodexCLI安装流程.md](https://github.com/user-attachments/files/36616429/ClaudeCodeCLI.CodexCLI.md)
+[ClaudeCodeCLI与CodexCLI安装流程.md](https://github.com/user-attachments/files/36616548/ClaudeCodeCLI.CodexCLI.md)
 # Claude Code CLI 与 Codex CLI 安装流程
-
-> **中文** | [English](README_EN.md)
 
 > **说明**：本文档介绍的是将 **Claude Code CLI** 与 **Codex CLI** **安装到 C 盘以外**（以 `E:` 盘为例）的操作流程，实际路径请根据自己情况调整。
 >
