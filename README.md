@@ -1,4 +1,4 @@
-[ClaudeCodeCLI与CodexCLI安装流程.md](https://github.com/user-attachments/files/36616294/ClaudeCodeCLI.CodexCLI.md)
+[ClaudeCodeCLI与CodexCLI安装流程.md](https://github.com/user-attachments/files/36616390/ClaudeCodeCLI.CodexCLI.md)
 # Claude Code CLI 与 Codex CLI 安装流程
 
 > **说明**：本文档介绍的是将 **Claude Code CLI** 与 **Codex CLI** **安装到 C 盘以外**（以 `E:` 盘为例）的操作流程，实际路径请根据自己情况调整。
@@ -203,3 +203,7 @@ winget uninstall --id Microsoft.PowerShell
 cc switch 的使用方法请参考官方文档：
 
 - [cc-switch README（中文）](https://github.com/farion1231/cc-switch/blob/main/README_ZH.md)
+
+---
+
+> 如果本操作流程对您有用，请点亮 Star ⭐，就是对我最大的支持！
