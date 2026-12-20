@@ -1,0 +1,2 @@
+# ClaudeCodeCLI-AND-CodexCLI-Installation-Process
+安装ClaudeCodeCLI和CodexCLI到C盘以外磁盘流程
