@@ -1,46 +1,48 @@
-# Claude Code CLI & Codex CLI Installation Guide
+[ClaudeCodeCLI-and-CodexCLI-Installation-Guide.md](https://github.com/user-attachments/files/36683645/ClaudeCodeCLI-and-CodexCLI-Installation-Guide.md)
+# Claude Code CLI and Codex CLI Installation Guide
 
-
-> **Note**: This guide describes how to install **Claude Code CLI** and **Codex CLI** **outside the C: drive** (using drive `E:` as an example). Adjust the paths to your own setup as needed.
+> **Scope**: This guide explains how to install **Claude Code CLI** and **Codex CLI** **outside the C: drive**, using drive `E:` as an example. Adjust the paths to match your own environment.
 >
-> - Codex CLI can be installed directly to a folder on drive `E:`.
-> - Claude Code CLI is installed to `C:\Users\<username>\` by default, so it must then be migrated to drive `E:` by following the steps below.
->
-> | Tool | Install Directory | Config Directory | Environment Variable |
-> | --- | --- | --- | --- |
-> | Claude Code CLI | `E:\ClaudeCodeCLI` | `E:\ClaudeCodeCLI\Config` | `CLAUDE_CONFIG_DIR` |
-> | Codex CLI | `E:\CodexCLI` | `E:\CodexCLI` | `CODEX_HOME` |
+> - **Claude Code CLI**: Installs to `C:\Users\<username>\` by default. After installation, migrate it to your target directory.
+> - **Codex CLI**: You can specify the installation directory directly during installation.
 
-## Table of Contents
+## Installation Plan
 
-- [Part 1: Installing Claude Code CLI](#part-1-installing-claude-code-cli)
-- [Part 2: Installing Codex CLI](#part-2-installing-codex-cli)
-- [Part 3: Configuring API Keys with cc switch (Common)](#part-3-configuring-api-keys-with-cc-switch-common)
+| Tool | Installation directory | Configuration directory | Environment variable |
+| :--- | :--- | :--- | :--- |
+| Claude Code CLI | `E:\ClaudeCodeCLI` | `E:\ClaudeCodeCLI\Config` | `CLAUDE_CONFIG_DIR` |
+| Codex CLI | `E:\CodeXCLI\bin` | `E:\CodeXCLI\Config` | `CODEX_HOME` |
+
+## Contents
+
+- [1. Claude Code CLI Installation](#1-claude-code-cli-installation)
+- [2. Codex CLI Installation](#2-codex-cli-installation)
+- [3. Managing Configuration with cc switch (Common)](#3-managing-configuration-with-cc-switch-common)
 
 ---
 
-## Part 1: Installing Claude Code CLI
+## 1. Claude Code CLI Installation
 
-### Step 1: Create the folders
+### 1.1 Create the folders
 
-Create the following directories:
+Create the following directories on drive `E:`:
 
 ```text
 E:\ClaudeCodeCLI
 E:\ClaudeCodeCLI\Config
 ```
 
-### Step 2: Set the user environment variable
+### 1.2 Configure the user environment variable
 
-Open **Environment Variables**, then under **User variables** click **New**:
+Open **System Properties → Environment Variables**, click **New** under **User variables**, and add:
 
-| Variable | Value |
-| --- | --- |
+| Variable name | Variable value |
+| :--- | :--- |
 | `CLAUDE_CONFIG_DIR` | `E:\ClaudeCodeCLI\Config` |
 
-### Step 3: Download and install
+### 1.3 Download and install
 
-Open PowerShell and run the install command:
+Open **PowerShell** and run:
 
 ```powershell
 irm https://claude.ai/install.ps1 | iex
@@ -49,81 +51,83 @@ irm https://claude.ai/install.ps1 | iex
 If you see `√ Claude Code successfully installed!`, the installation succeeded.
 
 > [!TIP]
-> If the installation is slow or fails, use a VPN/proxy (with global proxy mode enabled). Alternatively, set a proxy only for the current PowerShell session — replace the port with your own proxy port (Clash commonly uses `7890`):
-
-```powershell
-$env:HTTPS_PROXY = "http://127.0.0.1:7890"
-$env:HTTP_PROXY  = "http://127.0.0.1:7890"
-```
+> If the download is slow or fails, enable a proxy (global mode). To configure a proxy only for the current PowerShell session, replace the port with your own proxy port (for example, Clash commonly uses `7890`):
+>
+> ```powershell
+> $env:HTTPS_PROXY = "http://127.0.0.1:7890"
+> $env:HTTP_PROXY  = "http://127.0.0.1:7890"
+> ```
 
 > [!NOTE]
-> If the download is interrupted or files are locked, delete the download folder to clean up leftovers and run the install command again:
+> If the download is interrupted or a file is locked, delete the leftover files in the download folder, then run the installation command again:
+>
+> ```powershell
+> Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\downloads"
+> irm https://claude.ai/install.ps1 | iex
+> ```
 
-```powershell
-Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\downloads"
-irm https://claude.ai/install.ps1 | iex
-```
+### 1.4 Move the installed files
 
-### Step 4: Migrate the installed files
+After installation, the files are located under `C:\Users\<username>\.local\` by default. **Cut** and move only the items listed below to `E:\ClaudeCodeCLI\`:
 
-After installation, the files are located in `C:\Users\<username>\` by default. Open that folder and **cut** the following folders from `.local` and paste them into `E:\ClaudeCodeCLI\`:
+| Original location | Item to move | Destination | Notes |
+| :--- | :--- | :--- | :--- |
+| `C:\Users\<username>\.local\bin` | `claude.exe` | `E:\ClaudeCodeCLI\bin\` | Move only `claude.exe`; leave any other files in this directory untouched |
+| `C:\Users\<username>\.local\share` | `claude` folder | `E:\ClaudeCodeCLI\share\` | Move only the `claude` folder; leave any other folders at the same level untouched |
+| `C:\Users\<username>\.local\state` | `claude` folder | `E:\ClaudeCodeCLI\state\` | Move only the `claude` folder; leave any other folders at the same level untouched |
 
-| Folder in `.local` | What to move |
-| --- | --- |
-| `bin` | Move only `claude.exe` — leave any other files in `bin` behind |
-| `share` | Move only the `claude` folder — leave any other folders in `share` behind |
-| `state` | Move only the `claude` folder — leave any other folders in `state` behind |
+The directory mapping before and after the move is as follows:
 
 ```text
-Before moving                                        After moving
-C:\Users\<username>\.local\bin\claude.exe    →      E:\ClaudeCodeCLI\bin\claude.exe
-C:\Users\<username>\.local\share\claude\     →      E:\ClaudeCodeCLI\share\claude\
-C:\Users\<username>\.local\state\claude\     →      E:\ClaudeCodeCLI\state\claude\
+Before migration                             After migration
+C:\Users\<username>\.local\bin\claude.exe  →  E:\ClaudeCodeCLI\bin\claude.exe
+C:\Users\<username>\.local\share\claude\   →  E:\ClaudeCodeCLI\share\claude\
+C:\Users\<username>\.local\state\claude\   →  E:\ClaudeCodeCLI\state\claude\
 ```
 
-### Step 5: Clean up leftover files (optional)
+### 1.5 Clean up leftover files (optional)
 
-You can now delete the following from `C:\Users\<username>\`:
+After confirming that the migration is complete, you can delete the following items from `C:\Users\<username>\`:
 
 - The `.claude` folder
-- `claude` inside `.cache` (if that `claude` folder is the only thing in `.cache`, delete the whole `.cache` folder)
-- The `.local` folder (if it contains nothing else, delete the `.local` folder)
-- The `.claude.json` file (if present)
+- The `claude` folder inside `.cache` (if `claude` is the only folder left in `.cache`, you can delete the entire `.cache` folder)
+- The `.local` folder (if there are no other files in `.local`, you can delete the entire `.local` folder)
+- The `.claude.json` file, if present
 
-### Step 6: Configure PATH
+### 1.6 Configure PATH
 
-Open **Environment Variables**, under **User variables** select `Path` and click **New**, then enter:
+Open **Environment Variables**, click **New** under `Path` in **User variables**, and enter:
 
 ```text
 E:\ClaudeCodeCLI\bin
 ```
 
-Then **move it to the top** of the list.
+Then **move this entry to the top** of the list.
 
-You can now open `cmd` and run `claude`.
+Once complete, configure your API in **cc switch**, open `cmd`, and run `claude`. You can also disable automatic updates for Claude Code CLI in **cc switch**.
 
 ---
 
-## Part 2: Installing Codex CLI
+## 2. Codex CLI Installation
 
-### Step 1: Create the folders
+### 2.1 Create the folders
 
 Create the following directories:
 
 ```text
-E:\CodexCLI
-E:\CodexCLI\bin
+E:\CodeXCLI\Config
+E:\CodeXCLI\bin
 ```
 
-### Step 2: Set the user environment variable
+### 2.2 Configure the user environment variable
 
-Open **Environment Variables**, then under **User variables** click **New**:
+Open **System Properties → Environment Variables**, click **New** under **User variables**, and add:
 
-| Variable | Value |
-| --- | --- |
-| `CODEX_HOME` | `E:\CodexCLI` |
+| Variable name | Variable value |
+| :--- | :--- |
+| `CODEX_HOME` | `E:\CodeXCLI\Config` |
 
-### Step 3: Upgrade to PowerShell 7
+### 2.3 Upgrade to PowerShell 7
 
 Open PowerShell and install PowerShell 7:
 
@@ -132,42 +136,44 @@ winget install --id Microsoft.PowerShell --source winget
 ```
 
 > [!NOTE]
-> If you don't need PowerShell 7, you can uninstall it at the last step once everything is done.
+> If you do not need PowerShell 7, you can uninstall it in the final step after installation is complete.
 
-Start PowerShell 7 and verify the version:
-
-```powershell
-pwsh                          # Start PowerShell 7 and make sure it is 7.x
-$PSVersionTable.PSVersion     # Verify PowerShell 7
-```
-
-### Step 4: Set temporary environment variables for the current session
+Launch PowerShell 7 and verify the version:
 
 ```powershell
-$env:CODEX_HOME = "E:\CodexCLI"
-$env:CODEX_INSTALL_DIR = "E:\CodexCLI\bin"
+pwsh                          # Start PowerShell 7 and make sure it is version 7.x
+$PSVersionTable.PSVersion     # Verify the PowerShell 7 version
 ```
 
-### Step 5: Download and install
+### 2.4 Set temporary environment variables for the current session
+
+Run the following in the current PowerShell session:
+
+```powershell
+$env:CODEX_HOME = "E:\CodeXCLI\Config"
+$env:CODEX_INSTALL_DIR = "E:\CodeXCLI\bin"
+```
+
+### 2.5 Download and install
 
 ```powershell
 irm https://chatgpt.com/codex/install.ps1 | iex
 ```
 
 > [!TIP]
-> If your network is unstable, slow, or the download fails, use a VPN/proxy.
+> If your network is unstable, downloads are slow, or installation fails, enable a proxy and try again.
 >
-> When prompted after installation, enter `n` first to skip launching Codex CLI.
+> When installation finishes, enter `n` at the prompt to skip launching Codex CLI for now.
 
-### Step 6: Refresh PATH and verify
+### 2.6 Refresh PATH and verify
 
-Refresh `PATH` for the current session:
+Refresh `PATH` in the current session:
 
 ```powershell
 $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
 ```
 
-Check where the command comes from:
+Check the command source:
 
 ```powershell
 (Get-Command codex).Source
@@ -179,9 +185,17 @@ Check the Codex CLI version:
 codex --version
 ```
 
-### Step 7: Uninstall PowerShell 7 (optional)
+### 2.7 Disable Codex CLI automatic updates (optional)
 
-If you don't want to keep PowerShell 7, run:
+Open `E:\CodeXCLI\Config\config.toml` and add the following **at the top** of the file:
+
+```toml
+check_for_update_on_startup = false
+```
+
+### 2.8 Uninstall PowerShell 7 (optional)
+
+If you no longer need PowerShell 7, run:
 
 ```powershell
 winget uninstall --id Microsoft.PowerShell
@@ -189,21 +203,21 @@ winget uninstall --id Microsoft.PowerShell
 
 ---
 
-## Part 3: Configuring API Keys with cc switch (Common)
+## 3. Managing Configuration with cc switch (Common)
 
-Using **cc switch** to manage your API keys is recommended.
+Using **cc switch** to manage API keys is recommended.
 
-In cc switch, go to **Settings → App Settings** and configure:
+In **cc switch**, open **Settings → App Settings** and configure the corresponding configuration directory for each tool:
 
-| Tool | Config Directory |
-| --- | --- |
+| Tool | Configuration directory |
+| :--- | :--- |
 | Claude Code CLI | `E:\ClaudeCodeCLI\Config` |
-| Codex CLI | `E:\CodexCLI` |
+| Codex CLI | `E:\CodeXCLI\Config` |
 
-For details on using cc switch, see the official documentation:
+For detailed instructions on using **cc switch**, refer to the official documentation:
 
 - [cc-switch README (Chinese)](https://github.com/farion1231/cc-switch/blob/main/README_ZH.md)
 
 ---
 
-> If this guide was helpful to you, please give it a Star ⭐ — it means a lot and is the greatest support you can give me!
+> If this guide was helpful to you, please give it a Star ⭐ — it means a lot!
